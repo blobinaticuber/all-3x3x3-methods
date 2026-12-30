@@ -15,6 +15,9 @@ export function Home() {
         <Button className="mt-2">
           <Link to="/playground"> Playground</Link>
         </Button>
+        <Button className="mt-2">
+          <Link to={`/method?nbrs=${encodeURIComponent("dL>dR>URF+ULF+UBL+UBR>US+M")}`}> CFOP</Link>
+        </Button>
       </div>
       <h1>How Does it Work?</h1>
       <p>Using Athefre's Notation Based Reference System (NBRS), you can reference any group of pieces or cube state in a standardized way.</p>

@@ -5,8 +5,14 @@ import {
 } from "cubing/twisty";
 
 export type TwistyPlayerProps = {
-  config?: TwistyPlayerConfig;
-  className?: string;
+    config?: TwistyPlayerConfig;
+    className?: string;
+};
+
+const defaultConfig: TwistyPlayerConfig = {
+    puzzle: "3x3x3",
+    background: "none",
+    controlPanel: "none",
 };
 
 function TwistyPlayer({ config, className }: TwistyPlayerProps) {
@@ -16,7 +22,9 @@ function TwistyPlayer({ config, className }: TwistyPlayerProps) {
     const mount = mountRef.current;
     if (!mount) return;
 
-    const player = new CubingTwistyPlayer(config);
+    const options = { ...defaultConfig, ...config };
+
+    const player = new CubingTwistyPlayer(options);
     mount.appendChild(player);
 
     return () => player.remove();
