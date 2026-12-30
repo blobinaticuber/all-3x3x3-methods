@@ -23,15 +23,15 @@ html {
 }
 
 h1 {
-  @apply text-4xl font-bold py-3;
+  @apply text-4xl font-bold py-4;
 }
 
 h2 {
-  @apply text-3xl font-semibold py-2;
+  @apply text-3xl font-semibold py-4;
 }
 
 h3 {
-  @apply text-2xl font-semibold py-2;
+  @apply text-2xl font-semibold py-4;
 }
 
 button {

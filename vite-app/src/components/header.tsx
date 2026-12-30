@@ -1,34 +1,35 @@
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { Button } from "./ui/button";
 import { NavigationMenu, NavigationMenuItem, NavigationMenuList } from "./ui/navigation-menu";
+import { House, Shuffle } from "lucide-react";
+import { randomSteps } from "@/lib/random-steps";
 
 interface HeaderProps {
     title: string;
 }
 
 function Header({ title }: HeaderProps) {
+    const navigate = useNavigate()
+
+    async function goToRandomMethod() {
+        const nbrs = await randomSteps();
+        navigate(`/method?nbrs=${encodeURIComponent(nbrs)}`);
+    }
+
     return (
         <>
         <header className="flex flex-col md:flex-row justify-between items-center gap-4 mb-4">
             <h1>All Rubik's Cube Methods</h1>
             <NavigationMenu>
-                <NavigationMenuList className="flex-wrap">
+                <NavigationMenuList className="flex-wrap gap-2">
                     <NavigationMenuItem>
-                        <Button className="mt-2">
-                            <Link to="/"> Home</Link>
-                        </Button>
+                        <Link to="/"> 
+                            <Button><House/> Home</Button>
+                        </Link>
                     </NavigationMenuItem>
                     <NavigationMenuItem>
-                        <Button className="mt-2">
-                            <Link to="/method"> Method</Link>
-                        </Button>
+                        <Button onClick={() => void goToRandomMethod()}><Shuffle/> Random Method</Button>
                     </NavigationMenuItem>
-                    <NavigationMenuItem>
-                        <Button className="mt-2">
-                            <Link to="/playground"> Playground</Link>
-                        </Button>
-                    </NavigationMenuItem>
-
                 </NavigationMenuList>
             </NavigationMenu>
         </header>
