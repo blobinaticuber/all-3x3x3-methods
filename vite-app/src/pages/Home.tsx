@@ -22,7 +22,7 @@ export function Home() {
 					</Item>
 				</Link>
 
-				<Link to={`/method?nbrs=${encodeURIComponent("dM+dS>dFR+dFL+dBL+dBR>U")}`}>
+				<Link to={`/method?nbrs=${encodeURIComponent("dL>dR>ULF+ULB+URB+URF>US+M")}`}>
 					<Item variant="muted" className="hover:bg-accent">
 						<ItemContent>
 							<ItemTitle>Roux</ItemTitle>
@@ -33,7 +33,7 @@ export function Home() {
 			</div>
 
 			<h2>How Does it Work?</h2>
-			<p>Using Athefre's <a className="hover:underline text-sidebar-primary" href="https://sites.google.com/site/athefre/steps-concepts/nbrs">Notation Based Reference System</a> (NBRS), you can reference any group of pieces or cube state in a standardized way.</p>
+			<p>Using Athefre's <a className="link" href="https://sites.google.com/site/athefre/steps-concepts/nbrs">Notation Based Reference System</a> (NBRS), you can reference any group of pieces or cube state in a standardized way.</p>
 			<p>This site can generate any sequence of cube states and provide a solution for each.</p>
 		</>
 	)
