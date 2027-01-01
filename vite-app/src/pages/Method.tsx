@@ -40,10 +40,11 @@ function Method({ title }: MethodProps) {
     return (
         <>
         <Header title={title} />
-
-        {steps.map((step, index) => (
-            <MethodStep key={index} stepNumber={index + 1} NBRS={step} />
-        ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {steps.map((step, index) => (
+                <MethodStep key={index} stepNumber={index + 1} NBRS={step} />
+            ))}
+        </div>
         </>
     )
 }

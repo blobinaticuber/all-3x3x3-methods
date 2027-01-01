@@ -2,7 +2,7 @@ import type { KPuzzle } from "cubing/kpuzzle";
 import { cube3x3x3 } from "cubing/puzzles";
 import { blockPieces, parseBlock, type PieceSet } from "./nbrs";
 
-type Block = {
+export type Block = {
   name: string;
   pieces: string[]; // e.g. "EDGES 8"
 };
@@ -13,7 +13,7 @@ const MIN_FINAL = 4;
 const isMovable = (piece: string) => !piece.startsWith("CENTERS");
 
 /** Every distinct simple block on the cube, under its shortest name. */
-function allBlocks(kpuzzle: KPuzzle): Block[] {
+export function allBlocks(kpuzzle: KPuzzle): Block[] {
   const names: string[] = [];
   for (const a of ["", "U", "D", "u", "d", "E"])
     for (const b of ["", "F", "B", "f", "b", "S"])

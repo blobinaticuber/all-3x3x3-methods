@@ -2,7 +2,7 @@ import { Link, useNavigate } from "react-router";
 import { Button } from "./ui/button";
 import { NavigationMenu, NavigationMenuItem, NavigationMenuList } from "./ui/navigation-menu";
 import { House, Shuffle } from "lucide-react";
-import { randomSteps } from "@/lib/random-steps";
+import { generateNbrsMethod } from "@/lib/nbrsMethodGenerator";
 
 interface HeaderProps {
     title: string;
@@ -12,7 +12,8 @@ function Header({ title }: HeaderProps) {
     const navigate = useNavigate()
 
     async function goToRandomMethod() {
-        const nbrs = await randomSteps();
+        // const nbrs = await randomSteps();
+        const nbrs = await generateNbrsMethod()
         navigate(`/method?nbrs=${encodeURIComponent(nbrs)}`);
     }
 
