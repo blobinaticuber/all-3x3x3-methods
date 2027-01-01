@@ -54,6 +54,27 @@ function Playground() {
         Error: Could not parse {`"${inputText}"`} as a valid NBRS expression.
       </p>
       <TwistyPlayer config={playgroundConfig} />
+
+      <h3>NBRS Notation Reference</h3>
+      <h4>Piece Groups:</h4>
+      <p>Use the standard notation letters of <kbd>U</kbd>, <kbd>R</kbd>, <kbd>F</kbd>, <kbd>D</kbd>, <kbd>L</kbd>, and <kbd>B</kbd> for normal layers, <kbd>u</kbd>, <kbd>r</kbd>, <kbd>f</kbd>, <kbd>d</kbd>, <kbd>l</kbd>, and <kbd>b</kbd> for the wide layers, and <kbd>M</kbd>, <kbd>E</kbd>, and <kbd>S</kbd> for the slice layers.</p>
+      <p>Multiple letters grouped together form the intersection of those layers.</p>
+      <p>Use <kbd>+</kbd> or <kbd>-</kbd> to add or subtract groups together.</p>
+      <p><strong>Examples:</strong></p>
+      <ul>
+        <li><kbd>d-dFR</kbd> - F2L minus the FR pair</li>
+        <li><kbd>dL</kbd> - Left block in Roux</li>
+        <li><kbd>dM+dS</kbd> - D Layer cross pieces</li>
+      </ul>
+
+      <h4>Piece Types & Orientation:</h4>
+      <p>Functions that reference a specific piece type and orientation. In the brackets you can put a piece group. Then in square brackets you can specify an orientation.</p>
+      <p><strong>Examples:</strong></p>
+      <ul>
+        <li><kbd>C()</kbd> - All corner pieces</li>
+        <li><kbd>E(U)[O(z)]</kbd> - Edges of the U layer oriented w.r.t. the z-axis</li>
+      </ul>
+
     </>
   );
 }

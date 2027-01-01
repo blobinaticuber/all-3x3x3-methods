@@ -90,10 +90,25 @@ function parseTerm(op: "+" | "-", source: string): Term {
     if (bracket > 0) body = `${body.slice(0, bracket)})${body.slice(bracket, -1)}`;
   }
 
-  // subject, then optional {allowed pieces}, then optional [operation]
-  const match = /^([^[{]*)(?:\{([^}]*)\})?(?:\[([^]]*)\])?$/.exec(body);
-  if (!body || !match) throw new Error(`Cannot parse term "${body}"`);
-  const [, subject = "", allowed, operation] = match;
+  if (!body) throw new Error("Cannot parse empty term");
+
+  let subject = body;
+  let allowed: string | undefined;
+  let operation: string | undefined;
+
+  const operationStart = body.lastIndexOf("[");
+  if (operationStart >= 0) {
+    if (!body.endsWith("]")) throw new Error(`Cannot parse term "${body}"`);
+    operation = body.slice(operationStart + 1, -1);
+    subject = body.slice(0, operationStart);
+  }
+
+  const allowedStart = subject.indexOf("{");
+  if (allowedStart >= 0) {
+    if (!subject.endsWith("}")) throw new Error(`Cannot parse term "${body}"`);
+    allowed = subject.slice(allowedStart + 1, -1);
+    subject = subject.slice(0, allowedStart);
+  }
 
   // {..} only says which colours may fill the slots. Grey stickers look the
   // same whichever piece it is, so it is validated and otherwise unused.

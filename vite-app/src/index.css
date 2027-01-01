@@ -16,6 +16,10 @@ html {
   overflow-y: scroll;
 }
 
+kbd {
+  @apply rounded-sm border bg-muted px-1.5 py-0.5 font-mono text-sm font-semibold inline-block align-middle;
+}
+
 #root {
   max-width: 1280px;
   margin: 0 auto;
@@ -36,6 +40,10 @@ h2 {
 
 h3 {
   @apply text-2xl font-semibold py-4;
+}
+
+h4 {
+  @apply text-xl font-semibold py-4;
 }
 
 button {
