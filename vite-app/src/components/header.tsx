@@ -30,6 +30,11 @@ function Header({ title }: HeaderProps) {
                     <NavigationMenuItem>
                         <Button onClick={() => void goToRandomMethod()}><Shuffle/> Random Method</Button>
                     </NavigationMenuItem>
+                    <NavigationMenuItem>
+                        <Link to="/playground"> 
+                            <Button>Playground</Button>
+                        </Link>
+                    </NavigationMenuItem>
                 </NavigationMenuList>
             </NavigationMenu>
         </header>
