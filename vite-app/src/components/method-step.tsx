@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useMemo } from "react";
 import { nbrsToConfig } from "@/lib/nbrs";
 import TwistyPlayer from "./cubing/TwistyPlayer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card";
@@ -10,12 +10,7 @@ interface MethodStepProps {
 }
 
 function MethodStep({ stepNumber, NBRS }: MethodStepProps) {
-    const [config, setConfig] = useState<Awaited<ReturnType<typeof nbrsToConfig>> | null>(null);
-
-    useEffect(() => {
-        const config = nbrsToConfig(NBRS);
-        setConfig(config);
-    }, [NBRS]);
+    const config = useMemo(() => nbrsToConfig(NBRS), [NBRS]);
 
     return (
         <Card className="my-4">

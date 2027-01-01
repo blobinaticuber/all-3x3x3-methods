@@ -1,4 +1,5 @@
 import type { TwistyPlayerConfig } from "cubing/twisty";
+import type { KPuzzle } from "cubing/kpuzzle";
 
 // Every piece is named by the faces it touches, in cubing.js order: sticker i
 // of a piece is the i-th letter. That is all the geometry we need.
@@ -9,6 +10,24 @@ const PIECES = {
 };
 
 type Selector = (piece: string) => boolean;
+
+export type PieceSet = Record<"EDGES" | "CORNERS" | "CENTERS", Set<number>>;
+
+export function blockPieces(_kpuzzle: KPuzzle, selects: Selector): PieceSet {
+  const idsInOrbit = (pieces: string[]) => {
+    const ids = new Set<number>();
+    pieces.forEach((piece, id) => {
+      if (selects(piece)) ids.add(id);
+    });
+    return ids;
+  };
+
+  return {
+    EDGES: idsInOrbit(PIECES.EDGES),
+    CORNERS: idsInOrbit(PIECES.CORNERS),
+    CENTERS: idsInOrbit(PIECES.CENTERS),
+  };
+}
 
 const has = (face: string): Selector => (piece) => piece.includes(face);
 const lacks = (faces: string): Selector => (piece) => ![...faces].some((f) => piece.includes(f));
@@ -65,10 +84,14 @@ const AXIS_FACES: Record<Axis, string> = { x: "RL", y: "UD", z: "FB" };
 function parseTerm(op: "+" | "-", source: string): Term {
   // The page writes operations inside a function too: C(U[-O]), E([O(z)]).
   // Move them outside so both spellings parse the same way.
-  const body = source.replace(/^([CEX]\([^\[\]]*)(\[[^\]]*\])\)$/, "$1)$2");
+  let body = source;
+  if (/^[CEX]\(/.test(body) && body.endsWith("])")) {
+    const bracket = body.lastIndexOf("[");
+    if (bracket > 0) body = `${body.slice(0, bracket)})${body.slice(bracket, -1)}`;
+  }
 
   // subject, then optional {allowed pieces}, then optional [operation]
-  const match = /^([^{\[\]}]*)(?:\{([^}]*)\})?(?:\[([^\]]*)\])?$/.exec(body);
+  const match = /^([^[{]*)(?:\{([^}]*)\})?(?:\[([^]]*)\])?$/.exec(body);
   if (!body || !match) throw new Error(`Cannot parse term "${body}"`);
   const [, subject = "", allowed, operation] = match;
 

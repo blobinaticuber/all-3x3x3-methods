@@ -33,7 +33,7 @@ function Method({ title }: MethodProps) {
     }
 
     nbrs = decodeURIComponent(nbrs)
-    let steps = nbrs.split(">")
+    const steps = nbrs.split(">")
     
 
 
