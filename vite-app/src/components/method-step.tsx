@@ -9,19 +9,12 @@ interface MethodStepProps {
     NBRS: string;
 }
 
-function MethodStep({ stepNumber, description, NBRS }: MethodStepProps) {
+function MethodStep({ stepNumber, NBRS }: MethodStepProps) {
     const [config, setConfig] = useState<Awaited<ReturnType<typeof nbrsToConfig>> | null>(null);
 
     useEffect(() => {
-        let cancelled = false;
-
-        nbrsToConfig(NBRS).then((resolvedConfig) => {
-            if (!cancelled) setConfig(resolvedConfig);
-        });
-
-        return () => {
-            cancelled = true;
-        };
+        const config = nbrsToConfig(NBRS);
+        setConfig(config);
     }, [NBRS]);
 
     return (

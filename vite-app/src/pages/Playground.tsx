@@ -10,7 +10,7 @@ function Playground() {
 
   const [inputText, setInputText] = useState("");
 
-  function inputTextToConfig(inputText: string): Promise<TwistyPlayerConfig> {
+  function inputTextToConfig(inputText: string): TwistyPlayerConfig {
     return nbrsToConfig(inputText);
   }
 
@@ -18,9 +18,9 @@ function Playground() {
 
   const [isInvalid, setIsInvalid] = useState(false);
 
-  async function handleGo() {
+  function handleGo() {
     try {
-      const config = await inputTextToConfig(inputText);
+      const config = inputTextToConfig(inputText);
       setPlaygroundConfig(config);
       setIsInvalid(false);
     } catch {
